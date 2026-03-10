@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Average Finder</title>
+
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cute+Font&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset some default styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe8f3, #e9f2ff);
+      font-family: "Cute Font", cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 15px;
+    }
+
+    .container {
+      background-color: #ffffff;
+      border-radius: 25px;
+      padding: 40px 30px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      max-width: 420px;
+      width: 100%;
+      border: 2.5px solid #ffd6e8;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .container:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    h2 {
+      color: #ff80b3;
+      margin-bottom: 12px;
+      font-size: 38px;
+      letter-spacing: 0.8px;
+    }
+
+    p.intro {
+      color: #555;
+      font-size: 20px;
+      margin-bottom: 25px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 18px;
+      border: 2px solid #ffcce0;
+      border-radius: 12px;
+      font-size: 18px;
+      text-align: center;
+      background-color: #fff9fc;
+      outline: none;
+      transition: 0.3s;
+      font-family: "Poppins", sans-serif;
+    }
+
+    input:focus {
+      border-color: #ff99c9;
+      box-shadow: 0 0 8px rgba(255, 128, 179, 0.4);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #ffb6d9, #ff80b3);
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-family: "Poppins", sans-serif;
+      font-weight: 500;
+    }
+
+    button:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 15px rgba(255, 128, 179, 0.4);
+    }
+
+    .result-box {
+      margin-top: 25px;
+      background: #fff4f9;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px dashed #ffb6d9;
+      transition: 0.3s;
+    }
+
+    p.result {
+      font-size: 19px;
+      margin: 10px 0;
+      color: #444;
+      font-family: "Poppins", sans-serif;
+    }
+
+    #average {
+      font-weight: 600;
+      color: #7da8ff;
+      transition: color 0.3s;
+    }
+
+    #result {
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 15px;
+      color: #999;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Responsive for small screens */
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      input, button {
+        font-size: 16px;
+        padding: 12px;
+      }
+
+      .result-box {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Simple Average Finder</h2>
+    <p class="intro">Calculate your quiz average below!</p>
+
+    <input id="score1" type="text" placeholder="Enter Score 1">
+    <input id="score2" type="text" placeholder="Enter Score 2">
+
+    <button py-click="compute_average">Compute Average</button>
+
+    <div class="result-box">
+      <p class="result">Average: <span id="average">—</span></p>
+      <p class="result">Passed? <span id="result">—</span></p>
+    </div>
+
+    <footer>Cici's Average Finder &lt;3</footer>
+  </div>
+
+  <script type="py" src="main.py"></script>
+</body>
+</html>
